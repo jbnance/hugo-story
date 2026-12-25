@@ -95,8 +95,18 @@
 			}, userConfig);
 
 			// Expand "target" if it's not a jQuery object already.
-				if (typeof config.target != 'jQuery')
-					config.target = $(config.target);
+				if (!config.target || !config.target.jquery) {
+					if (typeof config.target === 'string')
+						config.target = $($.find(config.target));
+					else if (
+						config.target === window ||
+						config.target === document ||
+						(config.target && (config.target.nodeType === 1 || config.target.nodeType === 9))
+					)
+						config.target = $(config.target);
+					else
+						config.target = $this;
+				}
 
 		// Panel.
 
