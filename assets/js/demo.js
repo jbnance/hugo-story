@@ -183,7 +183,8 @@
 
 								for (k in styles[i][j]) {
 
-									$z = $('<span data-class="' + k + '">, ' + styles[i][j][k].replace(/\*/g, '') + '</span>')
+									$z = $('<span>', { 'data-class': k })
+										.text(', ' + styles[i][j][k].replace(/\*/g, ''))
 										.appendTo($y);
 
 									if (styles[i][j][k].substr(-1, 1) == '*')
