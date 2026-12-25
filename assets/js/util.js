@@ -98,7 +98,11 @@
 				if (!config.target || !config.target.jquery) {
 					if (typeof config.target === 'string')
 						config.target = $($.find(config.target));
-					else if (config.target && (config.target.nodeType || config.target === window || config.target === document))
+					else if (
+						config.target === window ||
+						config.target === document ||
+						(config.target && (config.target.nodeType === 1 || config.target.nodeType === 9))
+					)
 						config.target = $(config.target);
 					else
 						config.target = $this;
